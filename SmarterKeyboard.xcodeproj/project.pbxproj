@@ -7,29 +7,29 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A10001 /* SmarterKeyboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001; };
-		A10002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002; };
-		A10003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20003; };
-		A10004 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20010; };
-		A10011 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20011; };
-		A10012 /* LanguageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20012; };
-		A10013 /* AutocorrectEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20013; };
-		A10014 /* PredictionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20014; };
-		A10015 /* RomanianCorpus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20015; };
-		A10016 /* KeyboardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20016; };
-		A10017 /* SuggestionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20017; };
-		A10018 /* KeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20018; };
-		A10019 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20019; };
-		A10020 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20010; };
-		A10021 /* SmarterKeyboardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A30002; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		A10001 /* SmarterKeyboardApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20001 /* SmarterKeyboardApp.swift */; };
+		A10002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20002 /* ContentView.swift */; };
+		A10003 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A20003 /* Assets.xcassets */; };
+		A10004 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20010 /* SharedDefaults.swift */; };
+		A10011 /* KeyboardViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20011 /* KeyboardViewController.swift */; };
+		A10012 /* LanguageModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20012 /* LanguageModel.swift */; };
+		A10013 /* AutocorrectEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20013 /* AutocorrectEngine.swift */; };
+		A10014 /* PredictionEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20014 /* PredictionEngine.swift */; };
+		A10015 /* RomanianCorpus.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20015 /* RomanianCorpus.swift */; };
+		A10016 /* KeyboardButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20016 /* KeyboardButton.swift */; };
+		A10017 /* SuggestionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20017 /* SuggestionBar.swift */; };
+		A10018 /* KeyboardLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20018 /* KeyboardLayout.swift */; };
+		A10019 /* KeyboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20019 /* KeyboardView.swift */; };
+		A10020 /* SharedDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20010 /* SharedDefaults.swift */; };
+		A10021 /* SmarterKeyboardExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A30002 /* SmarterKeyboardExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
 		A40001 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
-			containerPortal = A50001;
+			containerPortal = A50001 /* Project object */;
 			proxyType = 1;
-			remoteGlobalIDString = A30002;
+			remoteGlobalIDString = B10002;
 			remoteInfo = SmarterKeyboardExtension;
 		};
 /* End PBXContainerItemProxy section */
@@ -190,7 +190,7 @@
 /* Begin PBXNativeTarget section */
 		B10001 /* SmarterKeyboard */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B20001;
+			buildConfigurationList = B20001 /* Build configuration list for PBXNativeTarget "SmarterKeyboard" */;
 			buildPhases = (
 				B30001 /* Sources */,
 				A70001 /* Frameworks */,
@@ -204,12 +204,12 @@
 			);
 			name = SmarterKeyboard;
 			productName = SmarterKeyboard;
-			productReference = A30001;
+			productReference = A30001 /* SmarterKeyboard.app */;
 			productType = "com.apple.product-type.application";
 		};
 		B10002 /* SmarterKeyboardExtension */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = B20002;
+			buildConfigurationList = B20002 /* Build configuration list for PBXNativeTarget "SmarterKeyboardExtension" */;
 			buildPhases = (
 				B30002 /* Sources */,
 				A70002 /* Frameworks */,
@@ -221,7 +221,7 @@
 			);
 			name = SmarterKeyboardExtension;
 			productName = SmarterKeyboardExtension;
-			productReference = A30002;
+			productReference = A30002 /* SmarterKeyboardExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
@@ -242,7 +242,7 @@
 					};
 				};
 			};
-			buildConfigurationList = B20003;
+			buildConfigurationList = B20003 /* Build configuration list for PBXProject "SmarterKeyboard" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = ro;
 			hasScannedForEncodings = 0;
@@ -251,7 +251,7 @@
 				Base,
 			);
 			mainGroup = A80001;
-			productRefGroup = A80010;
+			productRefGroup = A80010 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -312,8 +312,8 @@
 /* Begin PBXTargetDependency section */
 		B50001 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = B10002;
-			targetProxy = A40001;
+			target = B10002 /* SmarterKeyboardExtension */;
+			targetProxy = A40001 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -445,12 +445,13 @@
 				CODE_SIGN_ENTITLEMENTS = SmarterKeyboard/SmarterKeyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PK53CW8644;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmarterKeyboard/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SmarterKeyboard;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -458,7 +459,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.smarterkeyboard.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vladblajovan.smarterkeyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -474,12 +475,13 @@
 				CODE_SIGN_ENTITLEMENTS = SmarterKeyboard/SmarterKeyboard.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PK53CW8644;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmarterKeyboard/Resources/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SmarterKeyboard;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiredDeviceCapabilities = armv7;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -487,7 +489,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.smarterkeyboard.app;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vladblajovan.smarterkeyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
@@ -501,6 +503,7 @@
 				CODE_SIGN_ENTITLEMENTS = SmarterKeyboardExtension/SmarterKeyboardExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PK53CW8644;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmarterKeyboardExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SmarterKeyboard;
@@ -511,7 +514,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.smarterkeyboard.app.keyboard;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vladblajovan.smarterkeyboard.keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -526,6 +529,7 @@
 				CODE_SIGN_ENTITLEMENTS = SmarterKeyboardExtension/SmarterKeyboardExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = PK53CW8644;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = SmarterKeyboardExtension/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SmarterKeyboard;
@@ -536,7 +540,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.smarterkeyboard.app.keyboard;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vladblajovan.smarterkeyboard.keyboard;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_EMIT_LOC_STRINGS = YES;

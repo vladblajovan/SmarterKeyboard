@@ -272,7 +272,7 @@ enum RomanianCorpus {
         "strada": "stradă", "oras": "oraș", "orase": "orașe",
         "taran": "țăran", "tarani": "țărani",
         "tinut": "ținut", "tinuturi": "ținuturi",
-        "stiinta": "știință", "stiinte": "științe",
+        "stiinte": "științe",
         "functie": "funcție", "functii": "funcții",
         "natiune": "națiune", "natiuni": "națiuni",
         "situatie": "situație", "situatii": "situații",

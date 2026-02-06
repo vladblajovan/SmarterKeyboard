@@ -15,7 +15,6 @@ final class KeyboardViewController: UIInputViewController {
     private var currentMode: KeyboardMode = .letters
     private var isShifted = false
     private var isCapsLocked = false
-    private var showingDiacritics = false
 
     /// Tracks the current word being typed for prediction/correction.
     private var currentWordBuffer = ""
@@ -271,43 +270,21 @@ final class KeyboardViewController: UIInputViewController {
         scheduleSuggestionUpdate()
     }
 
-    private func handleDiacritics() {
-        showingDiacritics.toggle()
-
-        if showingDiacritics {
-            // Show diacritics row instead of first letter row
-            let isDark = isDarkMode()
-            var rows = KeyboardLayout.rows(for: .letters, shifted: isShifted || isCapsLocked)
-            let diacRow = (isShifted || isCapsLocked)
-                ? KeyboardLayout.diacriticsRowUpper
-                : KeyboardLayout.diacriticsRow
-            // Replace the first row with diacritics
-            if !rows.isEmpty {
-                rows[0] = diacRow
-            }
-            keyboardView.configure(with: rows, isDarkMode: isDark)
-        } else {
-            configureKeyboard()
-        }
-    }
-
     // MARK: - Word Management
 
     private func commitCurrentWord() {
         guard !currentWordBuffer.isEmpty else { return }
         predictionEngine.wordCommitted(currentWordBuffer)
         currentWordBuffer = ""
-        showingDiacritics = false
     }
 
     /// Get recent words from the text proxy for context.
     private func recentWords() -> [String] {
         guard let before = textDocumentProxy.documentContextBeforeInput else { return [] }
-        return before
+        return Array(before
             .components(separatedBy: .whitespacesAndNewlines)
             .filter { !$0.isEmpty }
-            .suffix(2)
-            .map(String.init)
+            .suffix(2))
     }
 
     // MARK: - Suggestions
@@ -347,7 +324,6 @@ final class KeyboardViewController: UIInputViewController {
         proxy.insertText(suggestion + " ")
 
         // Learn from the selection
-        let previousWords = recentWords()
         predictionEngine.wordCommitted(suggestion)
         currentWordBuffer = ""
 
@@ -379,24 +355,18 @@ extension KeyboardViewController: KeyboardViewDelegate {
 
         case .switchToNumbers:
             currentMode = .numbers
-            showingDiacritics = false
             configureKeyboard()
 
         case .switchToLetters:
             currentMode = .letters
-            showingDiacritics = false
             configureKeyboard()
 
         case .switchToSymbols:
             currentMode = .symbols
-            showingDiacritics = false
             configureKeyboard()
 
         case .globe:
             advanceToNextInputMode()
-
-        case .diacritics:
-            handleDiacritics()
 
         case .dismiss:
             dismissKeyboard()

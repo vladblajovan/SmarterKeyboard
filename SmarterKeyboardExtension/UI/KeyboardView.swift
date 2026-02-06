@@ -28,6 +28,9 @@ final class KeyboardView: UIView {
     // Long press for diacritics
     private var diacriticsPopup: DiacriticsPopupView?
 
+    // Haptic feedback (pre-allocated for responsiveness)
+    private let keyImpact = UIImpactFeedbackGenerator(style: .rigid)
+
     // MARK: - Layout Constants
 
     private enum Layout {
@@ -51,6 +54,7 @@ final class KeyboardView: UIView {
     }
 
     private func setup() {
+        keyImpact.prepare()
         containerStack.axis = .vertical
         containerStack.spacing = Layout.rowSpacing
         containerStack.alignment = .fill
@@ -82,24 +86,13 @@ final class KeyboardView: UIView {
             rowStack.alignment = .fill
             rowStack.distribution = .fill
 
+            var rowRefCharButton: KeyboardButton?
+            var deferredSpecialButtons: [(KeyboardButton, CGFloat)] = []
+
             for keyType in keyRow {
                 let button = KeyboardButton(keyType: keyType)
                 button.updateColors(darkMode: isDarkMode)
                 button.translatesAutoresizingMaskIntoConstraints = false
-
-                // Width constraint based on key type
-                let multiplier = KeyboardLayout.widthMultiplier(for: keyType)
-                if multiplier != 1.0 {
-                    // We use a custom content hugging priority to let space expand
-                    button.setContentHuggingPriority(
-                        keyType == .space ? .defaultLow - 10 : .defaultLow,
-                        for: .horizontal
-                    )
-                    button.setContentCompressionResistancePriority(
-                        keyType == .space ? .defaultLow - 10 : .defaultLow,
-                        for: .horizontal
-                    )
-                }
 
                 // Add tap handler
                 button.addTarget(self, action: #selector(keyTapped(_:)), for: .touchUpInside)
@@ -124,20 +117,41 @@ final class KeyboardView: UIView {
                 rowStack.addArrangedSubview(button)
                 allButtons.append(button)
 
-                // Set width proportional to multiplier
-                if multiplier > 1.0 && keyType != .space {
-                    button.widthAnchor.constraint(
-                        equalTo: rowStack.widthAnchor,
-                        multiplier: multiplier / CGFloat(keyRow.count + Int(multiplier - 1))
-                    ).isActive = false // Let stack view handle most sizing
-
-                    // Instead, use fixed-ish proportional widths for special keys
-                    let normalKeyWidth: CGFloat = 32
-                    button.widthAnchor.constraint(greaterThanOrEqualToConstant: normalKeyWidth * multiplier).isActive = true
-                }
-
-                if keyType == .space {
+                // Width constraints (within-row only to avoid cross-row conflicts)
+                if case .character = keyType {
+                    if let ref = rowRefCharButton {
+                        button.widthAnchor.constraint(equalTo: ref.widthAnchor).isActive = true
+                    } else {
+                        rowRefCharButton = button
+                    }
+                    // Char keys allow stretching to fill (lower hugging than special keys)
+                    button.setContentHuggingPriority(.defaultLow, for: .horizontal)
+                } else if keyType == .space {
                     button.setContentHuggingPriority(.defaultLow - 100, for: .horizontal)
+                    button.setContentCompressionResistancePriority(.defaultLow - 100, for: .horizontal)
+                } else {
+                    // Special keys: minimum width + resist stretching
+                    let normalKeyWidth: CGFloat = 32
+                    let multiplier = KeyboardLayout.widthMultiplier(for: keyType)
+                    button.widthAnchor.constraint(greaterThanOrEqualToConstant: normalKeyWidth * multiplier).isActive = true
+                    button.setContentHuggingPriority(.defaultHigh, for: .horizontal)
+                    // Defer proportional constraint until we have a char reference
+                    if rowRefCharButton == nil {
+                        deferredSpecialButtons.append((button, multiplier))
+                    } else {
+                        let c = button.widthAnchor.constraint(equalTo: rowRefCharButton!.widthAnchor, multiplier: multiplier)
+                        c.priority = .defaultHigh
+                        c.isActive = true
+                    }
+                }
+            }
+
+            // Apply deferred proportional constraints for special keys that appeared before any char key
+            if let ref = rowRefCharButton {
+                for (button, multiplier) in deferredSpecialButtons {
+                    let c = button.widthAnchor.constraint(equalTo: ref.widthAnchor, multiplier: multiplier)
+                    c.priority = .defaultHigh
+                    c.isActive = true
                 }
             }
 
@@ -162,10 +176,10 @@ final class KeyboardView: UIView {
             sender.showPopup()
         }
 
-        // Haptic feedback
+        // Haptic feedback (pre-prepared rigid style mimics native keyboard click)
         if SharedDefaults.hapticFeedbackEnabled {
-            let impact = UIImpactFeedbackGenerator(style: .light)
-            impact.impactOccurred()
+            keyImpact.impactOccurred(intensity: 0.5)
+            keyImpact.prepare()
         }
 
         delegate?.keyboardView(self, didTapKey: sender.keyType)

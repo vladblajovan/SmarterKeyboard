@@ -12,7 +12,6 @@ enum KeyType: Equatable {
     case switchToLetters
     case switchToSymbols
     case globe
-    case diacritics      // Romanian diacritics toggle
     case dismiss
 
     var displayText: String {
@@ -25,8 +24,7 @@ enum KeyType: Equatable {
         case .switchToNumbers: return "123"
         case .switchToLetters: return "ABC"
         case .switchToSymbols: return "#+="
-        case .globe: return "🌐"
-        case .diacritics: return "ăîș"
+        case .globe: return ""
         case .dismiss: return "⌨"
         }
     }
@@ -83,14 +81,21 @@ final class KeyboardButton: UIButton {
         layer.shadowOffset = Appearance.shadowOffset
         layer.masksToBounds = false
 
-        setTitle(keyType.displayText, for: .normal)
-        titleLabel?.adjustsFontSizeToFitWidth = true
-        titleLabel?.minimumScaleFactor = 0.6
-
-        if keyType.isSpecial {
-            titleLabel?.font = .systemFont(ofSize: Appearance.specialFontSize, weight: .medium)
+        if keyType == .globe {
+            let config = UIImage.SymbolConfiguration(pointSize: Appearance.specialFontSize, weight: .medium)
+            let image = UIImage(systemName: "globe", withConfiguration: config)
+            setImage(image, for: .normal)
+            tintColor = .label
         } else {
-            titleLabel?.font = .systemFont(ofSize: Appearance.fontSize, weight: .regular)
+            setTitle(keyType.displayText, for: .normal)
+            titleLabel?.adjustsFontSizeToFitWidth = true
+            titleLabel?.minimumScaleFactor = 0.6
+
+            if keyType.isSpecial {
+                titleLabel?.font = .systemFont(ofSize: Appearance.specialFontSize, weight: .medium)
+            } else {
+                titleLabel?.font = .systemFont(ofSize: Appearance.fontSize, weight: .regular)
+            }
         }
 
         updateColors(darkMode: false)
@@ -105,6 +110,7 @@ final class KeyboardButton: UIButton {
                 backgroundColor = UIColor(white: 0.47, alpha: 1)
             }
             setTitleColor(.white, for: .normal)
+            tintColor = .white
             layer.shadowColor = UIColor.black.cgColor
         } else {
             if keyType.isSpecial {
@@ -113,6 +119,7 @@ final class KeyboardButton: UIButton {
                 backgroundColor = .white
             }
             setTitleColor(.black, for: .normal)
+            tintColor = .black
             layer.shadowColor = UIColor(white: 0.3, alpha: 1).cgColor
         }
     }
